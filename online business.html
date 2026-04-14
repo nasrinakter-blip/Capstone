@@ -58,9 +58,8 @@
 
 <body>
 
-<h1>📊 Online Small Business Management</h1>
+<h1> Online Small Business Management</h1>
 
-<!-- PRODUCT -->
 <div class="box">
     <h2>Add Product</h2>
     <input id="pname" placeholder="Product Name">
@@ -72,7 +71,6 @@
     </table>
 </div>
 
-<!-- ORDER -->
 <div class="box">
     <h2>Add Order</h2>
     <input id="oname" placeholder="Product Name">
@@ -84,15 +82,13 @@
     </table>
 </div>
 
-<!-- DASHBOARD -->
 <div class="box">
     <h2>Dashboard</h2>
     <p>Total Sales: <b id="totalSales">0</b> tk</p>
 </div>
 
-<!-- SMART TOOL -->
 <div class="box">
-    <h2>📈 Smart Business Tool</h2>
+    <h2> Smart Business Tool</h2>
     <p id="suggestion">No data yet</p>
 </div>
 
@@ -102,7 +98,6 @@ let products = [];
 let totalSales = 0;
 let demand = {};
 
-// ADD PRODUCT
 function addProduct() {
     let name = document.getElementById("pname").value.trim();
     let price = document.getElementById("pprice").value;
@@ -124,7 +119,6 @@ function addProduct() {
     document.getElementById("pprice").value = "";
 }
 
-// ADD ORDER
 function addOrder() {
     let name = document.getElementById("oname").value.trim();
     let qty = document.getElementById("qty").value;
@@ -158,7 +152,6 @@ function addOrder() {
     updateSuggestion();
 }
 
-// SMART TOOL
 function updateSuggestion() {
     let max = 0;
     let best = "";
@@ -172,7 +165,7 @@ function updateSuggestion() {
 
     if(best !== "") {
         document.getElementById("suggestion").innerText =
-        "🔥 Best Selling Product: " + best +
+        " Best Selling Product: " + best +
         " | Sold: " + max +
         " → Suggestion: Keep more stock!";
     }
