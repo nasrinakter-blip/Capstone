@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Business Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px lightgray;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+
+        th {
+            background: #eee;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>📊 Online Small Business Management</h1>
+
+<!-- PRODUCT -->
+<div class="box">
+    <h2>Add Product</h2>
+    <input id="pname" placeholder="Product Name">
+    <input id="pprice" type="number" placeholder="Price">
+    <button onclick="addProduct()">Add Product</button>
+
+    <table id="productTable">
+        <tr><th>Name</th><th>Price</th></tr>
+    </table>
+</div>
+
+<!-- ORDER -->
+<div class="box">
+    <h2>Add Order</h2>
+    <input id="oname" placeholder="Product Name">
+    <input id="qty" type="number" placeholder="Quantity">
+    <button onclick="addOrder()">Add Order</button>
+
+    <table id="orderTable">
+        <tr><th>Product</th><th>Qty</th><th>Total</th></tr>
+    </table>
+</div>
+
+<!-- DASHBOARD -->
+<div class="box">
+    <h2>Dashboard</h2>
+    <p>Total Sales: <b id="totalSales">0</b> tk</p>
+</div>
+
+<!-- SMART TOOL -->
+<div class="box">
+    <h2>📈 Smart Business Tool</h2>
+    <p id="suggestion">No data yet</p>
+</div>
+
+<script>
+
+let products = [];
+let totalSales = 0;
+let demand = {};
+
+// ADD PRODUCT
+function addProduct() {
+    let name = document.getElementById("pname").value.trim();
+    let price = document.getElementById("pprice").value;
+
+    if(name === "" || price === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    products.push({name: name, price: Number(price)});
+
+    let table = document.getElementById("productTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = price;
+
+    document.getElementById("pname").value = "";
+    document.getElementById("pprice").value = "";
+}
+
+// ADD ORDER
+function addOrder() {
+    let name = document.getElementById("oname").value.trim();
+    let qty = document.getElementById("qty").value;
+
+    if(name === "" || qty === "") {
+        alert("Fill all fields");
+        return;
+    }
+
+    let product = products.find(p => p.name === name);
+
+    if(!product) {
+        alert("Product not found!");
+        return;
+    }
+
+    let total = product.price * qty;
+    totalSales += total;
+
+    demand[name] = (demand[name] || 0) + Number(qty);
+
+    let table = document.getElementById("orderTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = qty;
+    row.insertCell(2).innerText = total;
+
+    document.getElementById("totalSales").innerText = totalSales;
+
+    updateSuggestion();
+}
+
+// SMART TOOL
+function updateSuggestion() {
+    let max = 0;
+    let best = "";
+
+    for(let item in demand) {
+        if(demand[item] > max) {
+            max = demand[item];
+            best = item;
+        }
+    }
+
+    if(best !== "") {
+        document.getElementById("suggestion").innerText =
+        "🔥 Best Selling Product: " + best +
+        " | Sold: " + max +
+        " → Suggestion: Keep more stock!";
+    }
+}
+
+</script>
+
+</body>
+</html>
